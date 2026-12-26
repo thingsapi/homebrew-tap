@@ -1,13 +1,13 @@
-# Homebrew Tap für Things-CLI
+# Things-CLI Homebrew Tap
 
-## Installation
+## Install
 
 ```sh
 brew trust thingsapi/tap
 brew install thingsapi/tap/things-cli
 ```
 
-Danach steht `things-cli` zur Verfügung:
+Then run:
 
 ```sh
 things-cli --version
