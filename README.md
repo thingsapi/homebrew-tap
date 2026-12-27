@@ -7,6 +7,8 @@ brew trust thingsapi/tap
 brew install thingsapi/tap/things-cli
 ```
 
+Requires macOS.
+
 Then run:
 
 ```sh

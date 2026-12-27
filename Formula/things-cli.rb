@@ -8,6 +8,7 @@ class ThingsCli < Formula
   license "Apache-2.0"
   head "https://github.com/thingsapi/things-cli.git", branch: "master"
 
+  depends_on :macos # setup.py requires py2app
   depends_on "python@3.15"
 
   pypi_packages package_name: "things-cli"
