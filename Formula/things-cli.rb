@@ -28,6 +28,24 @@ class ThingsCli < Formula
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/things-cli --version")
+    db = testpath/"main.sqlite"
+    system libexec/"bin/python", "-c", <<~PYTHON, db
+      import plistlib
+      import sqlite3
+      import sys
+
+      db = sqlite3.connect(sys.argv[1])
+      db.executescript("""
+        CREATE TABLE Meta (key TEXT, value TEXT);
+        CREATE TABLE TMArea (uuid TEXT, title TEXT, "index" INTEGER);
+        CREATE TABLE TMAreaTag (areas TEXT, tags TEXT);
+        CREATE TABLE TMTag (uuid TEXT, title TEXT, "index" INTEGER);
+      """)
+      db.execute("INSERT INTO Meta VALUES ('databaseVersion', ?)", (plistlib.dumps(22).decode(),))
+      db.execute("INSERT INTO TMArea VALUES ('area-1', 'Home', 0)")
+      db.commit()
+    PYTHON
+
+    assert_match "Home", shell_output("#{bin}/things-cli --database #{db} areas")
   end
 end
