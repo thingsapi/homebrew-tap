@@ -4,7 +4,7 @@ class ThingsCli < Formula
   desc "Command-line interface for the Things app"
   homepage "https://github.com/thingsapi/things-cli"
   url "https://github.com/thingsapi/things-cli/archive/refs/tags/v0.3.0.tar.gz"
-  sha256 "bc6dc55b0facd48d85227c427a0d623660ed9751d1f568bac9cc76a2957ea73a"
+  sha256 "55ede67c97a9ef4a4664105ce5fa5855332f358f52e63fe183c002428bf5e1e0"
   license "Apache-2.0"
   head "https://github.com/thingsapi/things-cli.git", branch: "master"
 
