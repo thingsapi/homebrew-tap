@@ -1,10 +1,10 @@
 class ThingsCli < Formula
   include Language::Python::Virtualenv
 
-  desc "Read your Things app data from the command-line"
+  desc "Command-line interface for the Things app"
   homepage "https://github.com/thingsapi/things-cli"
-  url "https://github.com/thingsapi/things-cli/archive/refs/tags/v0.2.1.tar.gz"
-  sha256 "48a5eeba0e8e1e5c5e97efc439181924db20eddd27d8a95c45881ae3c46e298f"
+  url "https://github.com/thingsapi/things-cli/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "bc6dc55b0facd48d85227c427a0d623660ed9751d1f568bac9cc76a2957ea73a"
   license "Apache-2.0"
   head "https://github.com/thingsapi/things-cli.git", branch: "master"
 
